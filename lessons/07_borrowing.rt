@@ -1,12 +1,16 @@
 // ./run 07
 // Output: sam is here
 
-// &mut gives one writer temporary access to the caller's string.
+// 07 · Borrowing
+//
+// A reference lets a function use a value that the caller still owns.
+
+// &mut String gives check_in exclusive access while it edits the text.
 fn check_in(name: &mut String) {
     name.push_str(" is here");
 }
 
-// A shared reference lets us read the updated string.
+// &String lets show read the text. Several readers can share it at once.
 #[unconfined]
 fn show(name: &String) {
     println!("{name}");
@@ -15,8 +19,20 @@ fn show(name: &String) {
 #[unconfined]
 fn main() {
     let mut name = String::from("sam");
+
+    // The mutable borrow ends after this call. We can then lend the
+    // updated string to show using a shared reference.
     check_in(&mut name);
     show(&name);
 }
 
-// Try calling show(&name) before check_in too. Both calls can borrow name.
+// Try it
+// Insert show(&name) just before check_in. Keep the last call too.
+// How many strings does main create, and what do the two calls print?
+
+// Check your answer
+//   sam
+//   sam is here
+//
+// main owns one String throughout. The first reader finishes before
+// check_in borrows it for writing. The second reader sees that edit.
