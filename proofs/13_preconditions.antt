@@ -1,0 +1,20 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.preconditions.crate.needs as needs
+
+-- The compiler gives us two jobs inside sell_one. Its precondition
+-- rules out underflow. Then arithmetic proves the result plus one is left.
+pub sell_one {𝓁} : needs.sell_one-needs {𝓁}
+sell_one = record {
+  overflow_sub-result = λ known. known.requires;
+  returns = λ known. grind_qf;
+}
+
+-- At the call site we owe a proof that 0 < 8. Once we have it,
+-- the postcondition tells us that the answer plus one is 8.
+pub main {𝓁} : needs.main-needs {𝓁}
+main = record {
+  sell_one-requires = λ known. grind_qf;
+  returns = λ known. grind_qf;
+}

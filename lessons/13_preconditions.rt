@@ -1,0 +1,21 @@
+// ./run 13
+// Result: 7
+
+#![total]
+
+// A u8 can't represent a negative number. Every caller must show
+// that there is at least one seat left before we subtract.
+fn sell_one(left: u8) -> u8
+    requires { 0 < left }
+    ensures { result + 1 ≡ left }
+{
+    left - 1
+}
+
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    sell_one(8)
+}
+
+// Try sell_one(0). Look for the failed requires at the call site.
