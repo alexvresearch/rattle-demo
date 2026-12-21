@@ -1,0 +1,13 @@
+// ./run 02
+// Output: 3 of 8 booked
+
+#[unconfined]
+fn main() {
+    // A u8 holds whole numbers from 0 through 255.
+    let capacity: u8 = 8;
+    let mut booked: u8 = 2;
+    booked += 1;
+    println!("{booked} of {capacity} booked");
+}
+
+// Try removing mut. Why can we read capacity but only change booked?
