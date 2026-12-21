@@ -1,17 +1,36 @@
 // ./run 05
 // Output: 2 free
 
+// 05 · Loops
+//
+// Each item in the array describes one seat. true means someone took it.
 #[unconfined]
 fn main() {
     let taken = [true, false, true, false];
     let mut free: usize = 0;
-    // &taken lends the array. The pattern &seat reads one bool at a time.
+
+    // &taken lends the array to the loop. The &seat pattern reads the
+    // boolean from each reference so we can use it directly in the if.
     for &seat in &taken {
-        if !seat { // ! flips the bool, so a free seat counts.
+        // ! flips a boolean. Only false entries count as free seats.
+        if !seat {
             free += 1;
         }
     }
+
     println!("{free} free");
 }
 
-// Try changing the first true to false. Which iterations now add one?
+// Follow the counter
+//   seat number     1       2       3       4
+//   taken           true    false   true    false
+//   free so far     0       1       1       2
+//
+// free lives outside the loop so each iteration starts with the count
+// left by the previous one. usize is the type used for collection sizes.
+
+// Try it
+// Change the first true to false. Which seats now increase free?
+
+// Check your answer
+// Seats 1, 2 and 4 are free. The running count goes 1, 2, 2, 3.
