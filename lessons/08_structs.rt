@@ -1,17 +1,21 @@
 // ./run 08
 // Output: row 2, seat 9
 
-// In Rattle a new type is linear by default. Deriving Drop lets a
-// value go out of scope without explicitly consuming each field.
+// 08 · Structs
+//
+// A struct groups named fields. A Ticket always has both a row and a seat.
+// Deriving Drop lets a ticket go out of scope when we're done with it.
 #[derive(Drop)]
 struct Ticket {
     row: u8,
     seat: u8,
 }
 
+// An impl block groups methods that belong to the type.
 impl Ticket {
     #[unconfined]
     fn show(&self) {
+        // Each {} takes the next argument, in order.
         println!("row {}, seat {}", self.row, self.seat);
     }
 }
@@ -19,7 +23,19 @@ impl Ticket {
 #[unconfined]
 fn main() {
     let ticket = Ticket { row: 2, seat: 9 };
+
+    // Inside show, self refers to this particular ticket.
     ticket.show();
 }
 
-// Try calling show twice. Why does &self make this possible?
+// Try it
+// Call ticket.show() a second time. Why does this work when the
+// second call to admit(name) in lesson 06 failed?
+
+// Check your answer
+// Both calls print row 2, seat 9. The & in &self means show borrows
+// the ticket. After the first call, main can lend it out again.
+//
+// Rattle treats new structs as linear by default. Ordinarily we would
+// have to consume the ticket. Deriving Drop lets us finish after just
+// reading it, and Rattle takes care of dropping it at the end of main.
