@@ -1,0 +1,27 @@
+// ./run 16
+// Result: 5
+
+#![total]
+
+// A request of any size is allowed. A failed booking leaves the stock alone.
+// Each arrow reads "if the left side holds, the right side must hold too".
+fn book(left: u8, wanted: u8) -> u8
+    ensures sold { wanted ≤ left → result + wanted ≡ left }
+    ensures refused { left < wanted → result ≡ left }
+{
+    if wanted <= left {
+        left - wanted
+    } else {
+        left
+    }
+}
+
+fn main() -> u8
+    ensures { result ≡ 5 }
+{
+    let remaining = book(8, 3);
+    book(remaining, 6)
+}
+
+// Try replacing <= with <. The two orders in main still give 5.
+// What happens if someone asks for exactly the seats left?

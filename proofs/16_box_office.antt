@@ -1,0 +1,26 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.box_office.crate.needs as needs
+from std.Logic use inl, inr
+
+-- The comparison is exactly the evidence needed for the subtraction.
+pub book-overflow_sub-result {𝓁} : needs.book-overflow_sub-result-goal {𝓁}
+book-overflow_sub-result known = omega known.if-wanted-left.is
+
+-- inl carries the facts from the sale branch. inr carries the refusal.
+-- In each proof one of the branches contradicts the supplied condition.
+pub book-returns-clause-sold {𝓁} : needs.book-returns-clause-sold-goal {𝓁}
+book-returns-clause-sold known fits =
+  elim known.if-wanted-left.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ]
+
+pub book-returns-clause-refused {𝓁} : needs.book-returns-clause-refused-goal {𝓁}
+book-returns-clause-refused known too_many =
+  elim known.if-wanted-left.branch [ inl way ↦ grind_qf | inr way ↦ way.value-is ]
+
+-- The first order fits. Its postcondition tells us why the next one fails.
+pub main-returns {𝓁} : needs.main-returns-goal {𝓁}
+main-returns known =
+  let sold = known.book-remaining.ensures.sold omega in
+  let refused = known.book.ensures.refused omega in
+  grind_qf
