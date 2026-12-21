@@ -1,0 +1,16 @@
+// ./run 10
+// Output: seat 6
+
+#[unconfined]
+fn main() {
+    // A Vec can grow and shrink. pop removes the last item if one exists.
+    let mut free: Vec<u8> = Vec::new();
+    free.push(6);
+    let next: Option<u8> = free.pop();
+    match next {
+        Some(seat) => println!("seat {seat}"),
+        None => println!("sold out"),
+    }
+}
+
+// Try removing the push. None represents absence, so no fake seat is needed.
