@@ -1,0 +1,17 @@
+// ./run 03
+// Output: 36 credits
+
+// The arrow gives the return type. The last expression gives the value.
+// Each ticket costs 12 credits.
+fn price(tickets: u8) -> u16 {
+    let count = tickets as u16;
+    count * 12
+}
+
+#[unconfined]
+fn main() {
+    let total = price(3);
+    println!("{total} credits");
+}
+
+// Try price(22). A u8 can't hold 264, so we widen before multiplying.
