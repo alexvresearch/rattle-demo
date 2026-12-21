@@ -1,16 +1,35 @@
 // ./run 10
 // Output: seat 6
 
+// 10 · Option
+//
+// A free seat has a number. An empty list has no number to give us.
 #[unconfined]
 fn main() {
-    // A Vec can grow and shrink. pop removes the last item if one exists.
+    // Vec<u8> is a list of bytes that can grow and shrink.
+    // push adds a seat number to the end of the list.
     let mut free: Vec<u8> = Vec::new();
     free.push(6);
+
+    // pop removes the last item if there is one. Option<u8> describes
+    // the two possible answers, Some(number) and None.
     let next: Option<u8> = free.pop();
+
     match next {
         Some(seat) => println!("seat {seat}"),
         None => println!("sold out"),
     }
 }
 
-// Try removing the push. None represents absence, so no fake seat is needed.
+// Try it
+// Remove free.push(6) and run the lesson. Then put it back and add
+// free.push(9) right after it. Which number does pop choose?
+
+// Check your answer
+//   Before pop     Return value     After pop     Printed text
+//   []             None             []            sold out
+//   [6]            Some(6)          []            seat 6
+//   [6, 9]         Some(9)          [6]           seat 9
+//
+// None lets the program represent an empty list without reserving a
+// special seat number. Even Some(0) would describe an actual seat.
