@@ -1,10 +1,13 @@
 // ./run 13
 // Result: 7
 
+// 13 · Preconditions
+//
+// Selling one seat is safe only when at least one is left.
 #![total]
 
-// A u8 can't represent a negative number. Every caller must show
-// that there is at least one seat left before we subtract.
+// requires states what the caller must prove before the call.
+// ensures states what sell_one must prove about the returned count.
 fn sell_one(left: u8) -> u8
     requires { 0 < left }
     ensures { result + 1 ≡ left }
@@ -18,4 +21,18 @@ fn main() -> u8
     sell_one(8)
 }
 
-// Try sell_one(0). Look for the failed requires at the call site.
+// Follow the two promises
+//   1. main supplies 8, so the caller can establish 0 < 8.
+//   2. sell_one can safely subtract 1. A u8 cannot go below zero.
+//   3. Back in main, result + 1 ≡ 8 tells us the answer must be 7.
+
+// Try it
+// Replace sell_one(8) with sell_one(0) in main and run ./run 13.
+// Does the program get as far as subtracting 1?
+
+// Check your answer
+// The proof fails at the call. Look for sell_one-requires in the error.
+// The caller would need to establish 0 < 0. There is no runtime check
+// in requires, so the proof has to succeed before this program can run.
+//
+// In proofs/13_preconditions.antt, compare the jobs of main and sell_one.
