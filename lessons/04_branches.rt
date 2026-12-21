@@ -1,0 +1,12 @@
+// ./run 04
+// Output: sold out
+
+#[unconfined]
+fn main() {
+    let seats = 0;
+    // Both branches produce a string. The whole if has a value.
+    let sign = if seats == 0 { "sold out" } else { "open" };
+    println!("{sign}");
+}
+
+// Try seats = 1. Then add an else if for "last seat".
