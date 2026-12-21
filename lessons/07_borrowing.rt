@@ -1,0 +1,22 @@
+// ./run 07
+// Output: sam is here
+
+// &mut gives one writer temporary access to the caller's string.
+fn check_in(name: &mut String) {
+    name.push_str(" is here");
+}
+
+// A shared reference lets us read the updated string.
+#[unconfined]
+fn show(name: &String) {
+    println!("{name}");
+}
+
+#[unconfined]
+fn main() {
+    let mut name = String::from("sam");
+    check_in(&mut name);
+    show(&name);
+}
+
+// Try calling show(&name) before check_in too. Both calls can borrow name.
