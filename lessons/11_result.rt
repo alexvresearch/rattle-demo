@@ -1,0 +1,20 @@
+// ./run 11
+// Output: 5 left
+
+// Result carries a value on success or a reason on failure.
+fn book(left: u8, wanted: u8) -> Result<u8, &'static str> {
+    if wanted > left {
+        return Err("not enough seats");
+    }
+    Ok(left - wanted)
+}
+
+#[unconfined]
+fn main() {
+    match book(8, 3) {
+        Ok(n) => println!("{n} left"),
+        Err(reason) => println!("{reason}"),
+    }
+}
+
+// Try booking 8, then 9. Which path skips the subtraction?
