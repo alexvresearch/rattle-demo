@@ -1,0 +1,23 @@
+// ./run 15
+// Result: 3
+
+#![total]
+
+// sell states one rule for every allowed purchase.
+fn sell(left: u8, wanted: u8) -> u8
+    requires { wanted ≤ left }
+    ensures { result + wanted ≡ left }
+{
+    left - wanted
+}
+
+fn main() -> u8
+    ensures { result ≡ 3 }
+{
+    let remaining = sell(8, 3);
+    // The first call's ensures gives us remaining + 3 ≡ 8.
+    // That is enough to establish the next call's requires.
+    sell(remaining, 2)
+}
+
+// Try changing the second order to 6. Why does only the second call fail?

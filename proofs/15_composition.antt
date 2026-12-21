@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.composition.crate.needs as needs
+
+pub sell {𝓁} : needs.sell-needs {𝓁}
+sell = record {
+  overflow_sub-result = λ known. known.requires;
+  returns = λ known. grind_qf;
+}
+
+-- Read the three obligations in call order. The first sale leaves five,
+-- so the second order fits. The two postconditions determine the answer.
+pub main {𝓁} : needs.main-needs {𝓁}
+main = record {
+  sell-remaining-requires = λ known. grind_qf;
+  sell-requires = λ known. grind_qf;
+  returns = λ known. grind_qf;
+}
