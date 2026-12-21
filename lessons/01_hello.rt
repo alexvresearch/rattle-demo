@@ -1,12 +1,26 @@
 // ./run 01
 // Output: hello, rattle!
 
-// main runs first. Printing needs permission to do I/O.
+// 01 · Hello world
+//
+// fn declares a function. The program starts in main, and the empty
+// parentheses mean it takes no arguments. #[unconfined] lets it print.
 #[unconfined]
 fn main() {
-    // let gives a value a name. The braces put that value into the text.
+    // let gives the text in quotes a name we can use again.
     let name = "rattle";
+
+    // println! fills in {name}, prints the greeting and starts a new line.
     println!("hello, {name}!");
 }
 
-// Try replacing "rattle" with your name. Keep the braces in the string.
+// Try it
+// Change "rattle" to "sam" and run again. Now remove just the braces
+// around name in the greeting. What changes on the second run?
+
+// Check your answer
+//   "hello, {name}!"   prints   hello, sam!
+//   "hello, name!"     prints   hello, name!
+//
+// The braces tell println! to look up a value. Without them, the four
+// letters in name are part of the greeting.
