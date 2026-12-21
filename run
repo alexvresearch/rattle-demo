@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Compile and run a numbered Rattle lesson on Apple silicon."""
+
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TOOLCHAIN = Path(os.environ.get("RATTLE_HOME", ROOT / ".rattle")).resolve()
+DRIVER = TOOLCHAIN / "rattle/bootstrap/macos/rattle-macos"
+FIRST_PROOF = 12
+
+
+def run(source):
+    number, name = source.stem.split("_", 1)
+    checked = int(number) >= FIRST_PROOF
+    with tempfile.TemporaryDirectory() as tmp:
+        binary = Path(tmp) / name
+        mode = "prove" if checked else "build"
+        cmd = [sys.executable, DRIVER, mode, source, "--crate-name", name, "-o", binary]
+        if checked:
+            proof = ROOT / "proofs" / source.with_suffix(".antt").name
+            if not proof.is_file():
+                sys.exit(f"missing proof for {source.name}: {proof}")
+            cmd += ["--proof", f"Lib.antt={proof}"]
+        build = subprocess.run(cmd, capture_output=True, text=True)
+        if build.returncode:
+            # Keep the compiler's diagnostic ahead of the Python wrapper's traceback.
+            error = build.stderr.partition("Traceback (most recent call last):")[0]
+            sys.exit(build.stdout + (error or build.stderr))
+        program = subprocess.run([binary], stdout=subprocess.PIPE, text=True)
+        # A pure main returns its byte through the process exit status.
+        if program.returncode < 0 or (not checked and program.returncode):
+            sys.exit(f"lesson {number} exited with {program.returncode}")
+        if checked:
+            return f"result: {program.returncode}\n"
+        return program.stdout
+
+
+def check(lessons):
+    for source in lessons.values():
+        # The second line of each lesson doubles as its test case.
+        with source.open(encoding="utf-8") as lesson:
+            lesson.readline()
+            comment = lesson.readline().strip()
+        if comment.startswith("// Output: "):
+            expected = comment.removeprefix("// Output: ")
+        elif comment.startswith("// Result: "):
+            expected = "result: " + comment.removeprefix("// Result: ")
+        else:
+            sys.exit(f"{source.name} needs an Output or Result comment on line 2")
+        actual = run(source)
+        if actual != expected + "\n":
+            sys.exit(f"{source.name} expected {expected!r}, got {actual!r}")
+        print(f"ok  {source.stem}  {expected}", flush=True)
+
+
+def main():
+    files = sorted((ROOT / "lessons").glob("*.rt"))
+    if [p.name[:2] for p in files] != [f"{n:02}" for n in range(1, 17)]:
+        sys.exit("expected one file for each lesson from 01 to 16")
+    lessons = {p.name[:2]: p for p in files}
+    number = sys.argv[1].zfill(2) if len(sys.argv) == 2 else ""
+    if number not in lessons and number != "--check":
+        sys.exit("usage: ./run 01..16  or  ./run --check")
+    if not DRIVER.is_file() or not (TOOLCHAIN / "build/rattle").is_file():
+        sys.exit("Run ./setup-mac first or set RATTLE_HOME to your Mac port checkout.")
+    if number == "--check":
+        check(lessons)
+    else:
+        output = run(lessons[number])
+        verified = int(number) >= FIRST_PROOF
+        print("proof checked" if verified else "run only (no proof)", file=sys.stderr)
+        print(output, end="")
+
+
+if __name__ == "__main__":
+    main()
