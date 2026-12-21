@@ -1,10 +1,24 @@
+-- 12 · Postconditions
+-- Read alongside lessons/12_postconditions.rt.
+--
+-- The compiler turns the promise in main into a goal. This file supplies
+-- the proof. The first two lines below set up the module for this target.
+
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
 from Rattle.postconditions.crate.needs use main-returns-goal
 from std.Path use refl
 
--- The body returns 8, so the goal reduces to 8 ≡ 8.
--- refl is the proof that a value equals itself.
+-- The signature names the goal. The next line gives its proof.
+-- known holds facts at the return point. We need no extra facts here.
 pub main-returns {𝓁} : main-returns-goal {𝓁}
 main-returns known = refl
+
+-- Substitute the value returned by main into its promise.
+--   Promise        result ≡ 8
+--   Returned       8
+--   Goal           8 ≡ 8
+--
+-- refl proves that a value equals itself. Returning 9 would leave the
+-- goal 9 ≡ 8, which explains why the error points at refl.

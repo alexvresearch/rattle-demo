@@ -1,15 +1,31 @@
 // ./run 12
 // Result: 8
 
-// #[total] asks for termination without panicking. The ! applies it
-// to every function in the file. Printing stays outside this program.
+// 12 · Postconditions
+//
+// From here on, ./run checks a proof before it runs the program.
+// The ! in #![total] sets the default for the entire file.
+// Each function must finish without panicking.
 #![total]
 
-// Read this as "main returns a byte and promises that byte is 8".
+// A postcondition is a promise about the value a function returns.
+// The type u8 allows 256 values. The ensures clause narrows that to one.
 fn main() -> u8
     ensures { result ≡ 8 }
 {
     8
 }
 
-// Try returning 9 without changing the promise. Which line is now false?
+// Read the two eights
+// The 8 inside ensures is part of a mathematical statement. The symbol
+// ≡ means equality. The 8 in the function body is what the code returns.
+// The runner displays that byte for us, so main needs no println!.
+
+// Try it
+// Change just the 8 in the body to 9. Leave the promise alone. Run
+// ./run 12 again. Both numbers fit in a u8, so why does the build fail?
+
+// Check your answer
+// The new body would have to prove 9 ≡ 8. Rattle stops before running it.
+// Restore the 8 and open proofs/12_postconditions.antt. The proof named
+// refl works because both sides of 8 ≡ 8 are the same value.
