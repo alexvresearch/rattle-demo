@@ -1,20 +1,36 @@
 // ./run 11
 // Output: 5 left
 
-// Result carries a value on success or a reason on failure.
+// 11 · Result
+//
+// A booking can fail. Result lets the caller find out why.
+// Ok carries the remaining count as a u8. Err carries a message.
+// The string literal lives for the whole program, hence &'static str.
 fn book(left: u8, wanted: u8) -> Result<u8, &'static str> {
+    // An early return leaves the function before the subtraction.
     if wanted > left {
         return Err("not enough seats");
     }
+
+    // Here wanted is at most left, so the difference fits in a u8.
     Ok(left - wanted)
 }
 
 #[unconfined]
 fn main() {
+    // book decides what happened. The caller decides what to print.
     match book(8, 3) {
         Ok(n) => println!("{n} left"),
         Err(reason) => println!("{reason}"),
     }
 }
 
-// Try booking 8, then 9. Which path skips the subtraction?
+// Try it
+// Compare book(8, 8) with book(8, 9). Is zero remaining a failure?
+
+// Check your answer
+//   book(8, 8)   returns Ok(0)                    prints 0 left
+//   book(8, 9)   returns Err("not enough seats")   prints not enough seats
+//
+// Selling the last seat succeeds. The extra seat in the second request
+// is what triggers the early return.
