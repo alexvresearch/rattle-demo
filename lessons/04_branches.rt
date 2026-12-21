@@ -1,12 +1,38 @@
 // ./run 04
 // Output: sold out
 
+// 04 · Branches
+//
+// Pick one sign to display at the ticket desk.
 #[unconfined]
 fn main() {
     let seats = 0;
-    // Both branches produce a string. The whole if has a value.
-    let sign = if seats == 0 { "sold out" } else { "open" };
+
+    // == compares two values. The single = binds sign to the string
+    // produced by the chosen branch of the if expression.
+    let sign = if seats == 0 {
+        "sold out"
+    } else {
+        "open"
+    };
+
     println!("{sign}");
 }
 
-// Try seats = 1. Then add an else if for "last seat".
+// Try it
+// Set seats to 1. The sign still says "open". Add a special message
+// for the last seat, keeping just one println! call.
+
+// Check your answer
+// Replace the assignment to sign with this expression.
+//
+//   let sign = if seats == 0 {
+//       "sold out"
+//   } else if seats == 1 {
+//       "last seat"
+//   } else {
+//       "open"
+//   };
+//
+// Try 0, 1 and 2. The first true condition wins. The final else covers
+// the remaining cases.
