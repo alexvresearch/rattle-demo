@@ -1,0 +1,25 @@
+// ./run 08
+// Output: row 2, seat 9
+
+// In Rattle a new type is linear by default. Deriving Drop lets a
+// value go out of scope without explicitly consuming each field.
+#[derive(Drop)]
+struct Ticket {
+    row: u8,
+    seat: u8,
+}
+
+impl Ticket {
+    #[unconfined]
+    fn show(&self) {
+        println!("row {}, seat {}", self.row, self.seat);
+    }
+}
+
+#[unconfined]
+fn main() {
+    let ticket = Ticket { row: 2, seat: 9 };
+    ticket.show();
+}
+
+// Try calling show twice. Why does &self make this possible?
