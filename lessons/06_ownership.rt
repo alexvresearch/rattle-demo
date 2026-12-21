@@ -1,7 +1,9 @@
 // ./run 06
 // Output: admit sam
 
-// This function takes ownership of the String.
+// 06 · Ownership
+//
+// admit takes a String by value. Once the call starts, guest owns it.
 #[unconfined]
 fn admit(guest: String) {
     println!("admit {guest}");
@@ -9,10 +11,27 @@ fn admit(guest: String) {
 
 #[unconfined]
 fn main() {
+    // String::from builds an owned string from the text in quotes.
     let name = String::from("sam");
+
+    // Passing name here transfers ownership to guest. This is a move.
     admit(name);
+
     // admit(name);
 }
 
-// Uncomment the second call. The first one moved name into admit.
-// Lesson 07 lets the caller keep the same string.
+// Try it
+// Uncomment the second admit(name) call. Before running ./run 06,
+// follow the string through the first call.
+
+// Who owns the string?
+//   Before the first call     name in main
+//   During the first call     guest in admit
+//   After admit returns       guest has gone out of scope
+
+// Check your answer
+// The compiler points at the second call because name has already
+// moved. The first call used the original string and made no copy.
+//
+// If admit only needs to read the name, it can borrow it instead.
+// Lesson 07 shows how to let main keep ownership.
