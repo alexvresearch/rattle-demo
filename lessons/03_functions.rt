@@ -1,17 +1,36 @@
 // ./run 03
 // Output: 36 credits
 
-// The arrow gives the return type. The last expression gives the value.
-// Each ticket costs 12 credits.
+// 03 · Functions
+//
+// A ticket costs 12 credits. Read the signature from left to right.
+// price takes a ticket count of type u8 and returns a total of type u16.
 fn price(tickets: u8) -> u16 {
+    // Widen the count first so the product has room to grow.
     let count = tickets as u16;
+
+    // With no trailing semicolon, this expression is the return value.
     count * 12
 }
 
 #[unconfined]
 fn main() {
     let total = price(3);
+
     println!("{total} credits");
 }
 
-// Try price(22). A u8 can't hold 264, so we widen before multiplying.
+// Follow the call
+// price(3) gives tickets the value 3. The cast keeps the value 3 but
+// gives it a wider type. The function returns 36, which main calls total.
+
+// Try it
+// Compare price(21) with price(22). Why does the cast come before the
+// multiplication?
+
+// Check your answer
+//   21 × 12 = 252   fits in a u8
+//   22 × 12 = 264   exceeds the u8 limit of 255
+//
+// A u16 can hold up to 65,535. Even the largest possible order here
+// costs only 255 × 12 = 3,060 credits.
