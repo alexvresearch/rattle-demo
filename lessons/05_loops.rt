@@ -1,0 +1,17 @@
+// ./run 05
+// Output: 2 free
+
+#[unconfined]
+fn main() {
+    let taken = [true, false, true, false];
+    let mut free: usize = 0;
+    // &taken lends the array. The pattern &seat reads one bool at a time.
+    for &seat in &taken {
+        if !seat { // ! flips the bool, so a free seat counts.
+            free += 1;
+        }
+    }
+    println!("{free} free");
+}
+
+// Try changing the first true to false. Which iterations now add one?
