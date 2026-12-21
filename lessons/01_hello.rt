@@ -1,0 +1,12 @@
+// ./run 01
+// Output: hello, rattle!
+
+// main runs first. Printing needs permission to do I/O.
+#[unconfined]
+fn main() {
+    // let gives a value a name. The braces put that value into the text.
+    let name = "rattle";
+    println!("hello, {name}!");
+}
+
+// Try replacing "rattle" with your name. Keep the braces in the string.
