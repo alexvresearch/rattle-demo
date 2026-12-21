@@ -1,0 +1,18 @@
+// ./run 06
+// Output: admit sam
+
+// This function takes ownership of the String.
+#[unconfined]
+fn admit(guest: String) {
+    println!("admit {guest}");
+}
+
+#[unconfined]
+fn main() {
+    let name = String::from("sam");
+    admit(name);
+    // admit(name);
+}
+
+// Uncomment the second call. The first one moved name into admit.
+// Lesson 07 lets the caller keep the same string.
