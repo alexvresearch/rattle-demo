@@ -1,19 +1,30 @@
+-- 14 · Mutation
+-- Read alongside lessons/14_mutation.rt.
+
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
 use Rattle.mutation.crate.needs as needs
 
--- The precondition gives the lower bound for writing through the borrow.
+-- Inside sell_pair
+-- omega proves arithmetic facts. Here we give it the precondition
+-- 2 ≤ left.old to show that subtracting 2 cannot go below zero.
 pub sell_pair {𝓁} : needs.sell_pair-needs {𝓁}
 sell_pair = record {
   overflow_sub-left = λ known. omega known.requires;
   returns = λ known. grind_qf;
 }
 
--- There is no byte returned by sell_pair. The useful fact is about
--- the borrowed value after the call, when main owns it again.
+-- Inside main
+-- The call starts with 8 seats. After the borrow ends, the guarantee
+-- left.new + 2 ≡ 8 tells main that the count it can now read is 6.
 pub main {𝓁} : needs.main-needs {𝓁}
 main = record {
   sell_pair-requires = λ known. grind_qf;
   returns = λ known. grind_qf;
 }
+
+-- Why two checks for sell_pair?
+-- Subtracting just 1 would also be safe when at least 2 seats remain.
+-- That change passes overflow_sub-left but fails returns. The two goals
+-- distinguish a safe subtraction from a correct sale.

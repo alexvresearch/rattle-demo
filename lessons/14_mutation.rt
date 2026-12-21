@@ -1,14 +1,18 @@
 // ./run 14
 // Result: 6
 
+// 14 · Mutation
+//
+// This time the function updates the caller's count in place.
 #![total]
 
-// This function changes the caller's byte in place.
-// old is its value on entry. new is the value when the borrow ends.
+// left.old is the count when the function starts. left.new is the count
+// when the mutable borrow ends. The contract connects those two values.
 fn sell_pair(left: &mut u8)
     requires { 2 ≤ left.old }
     ensures { left.new + 2 ≡ left.old }
 {
+    // *left reaches through the reference to change the caller's byte.
     *left -= 2;
 }
 
@@ -16,8 +20,23 @@ fn main() -> u8
     ensures { result ≡ 6 }
 {
     let mut seats: u8 = 8;
+
+    // Lend sell_pair exclusive access, then read the updated count.
     sell_pair(&mut seats);
+
     seats
 }
 
-// Try changing -= 2 to -= 1. It still fits in a byte. Which promise breaks?
+// Trace the change
+//   Before the call     seats = 8    so 2 ≤ 8
+//   After the call      seats = 6    so 6 + 2 ≡ 8
+
+// Try it
+// Change the update to *left -= 1. The subtraction is still safe.
+// Which promise does the new version break?
+
+// Check your answer
+// Starting at 8 would leave 7. The postcondition would need 7 + 2 ≡ 8.
+// Open proofs/14_mutation.antt and compare the two checks.
+//   overflow_sub-left    Can we subtract without going below zero?
+//   returns              Did we sell exactly two seats?
