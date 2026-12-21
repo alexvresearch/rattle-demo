@@ -1,13 +1,28 @@
 // ./run 02
 // Output: 3 of 8 booked
 
+// 02 · Variables
+//
+// The room has a fixed capacity. The number of bookings can change.
 #[unconfined]
 fn main() {
-    // A u8 holds whole numbers from 0 through 255.
+    // Both counts use u8, an unsigned byte that holds 0 through 255.
+    // A binding is fixed by default. mut lets us change booked later.
     let capacity: u8 = 8;
     let mut booked: u8 = 2;
+
+    // This is short for booked = booked + 1.
     booked += 1;
+
     println!("{booked} of {capacity} booked");
 }
 
-// Try removing mut. Why can we read capacity but only change booked?
+// Try it
+// Remove mut from the declaration of booked. Predict which line the
+// compiler will point to, then run ./run 02.
+
+// Check your answer
+// The first assignment gives booked its starting value of 2. The error
+// comes at booked += 1, where we try to replace that value with 3.
+//
+// Put mut back and change the increment to 2. You get 4 of 8 booked.
