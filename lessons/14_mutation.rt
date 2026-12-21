@@ -1,0 +1,23 @@
+// ./run 14
+// Result: 6
+
+#![total]
+
+// This function changes the caller's byte in place.
+// old is its value on entry. new is the value when the borrow ends.
+fn sell_pair(left: &mut u8)
+    requires { 2 ≤ left.old }
+    ensures { left.new + 2 ≡ left.old }
+{
+    *left -= 2;
+}
+
+fn main() -> u8
+    ensures { result ≡ 6 }
+{
+    let mut seats: u8 = 8;
+    sell_pair(&mut seats);
+    seats
+}
+
+// Try changing -= 2 to -= 1. It still fits in a byte. Which promise breaks?

@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.mutation.crate.needs as needs
+
+-- The precondition gives the lower bound for writing through the borrow.
+pub sell_pair {𝓁} : needs.sell_pair-needs {𝓁}
+sell_pair = record {
+  overflow_sub-left = λ known. omega known.requires;
+  returns = λ known. grind_qf;
+}
+
+-- There is no byte returned by sell_pair. The useful fact is about
+-- the borrowed value after the call, when main owns it again.
+pub main {𝓁} : needs.main-needs {𝓁}
+main = record {
+  sell_pair-requires = λ known. grind_qf;
+  returns = λ known. grind_qf;
+}
