@@ -1,7 +1,10 @@
 // ./run 09
 // Output: gate 4
 
-// Each pass has exactly one of these shapes. Only Assigned carries a gate.
+// 09 · Enums
+//
+// A pass can take one of two forms. Standing lets you use any gate.
+// Assigned carries a gate number, so it needs a u8 inside the variant.
 #[derive(Drop)]
 enum Pass {
     Standing,
@@ -10,11 +13,23 @@ enum Pass {
 
 #[unconfined]
 fn main() {
+    // The :: selects a variant from Pass. This one holds the number 4.
     let pass = Pass::Assigned(4);
+
+    // match picks the arm whose pattern fits the value.
+    // Assigned(n) gives the stored number a name inside that arm.
     match pass {
         Pass::Standing => println!("any gate"),
         Pass::Assigned(n) => println!("gate {n}"),
     }
 }
 
-// Try Pass::Standing. Then remove its match arm and compile again.
+// Try it
+// Change the value of pass to Pass::Standing and run it once. Then
+// restore Pass::Assigned(4) and remove the Standing arm from match.
+// Do we still need that arm when this pass has a gate number?
+
+// Check your answer
+// Standing prints "any gate". Removing its arm gives a compile error.
+// Rattle checks that the match covers every variant of Pass, even when
+// you can see which one this example constructs.
