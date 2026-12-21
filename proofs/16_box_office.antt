@@ -1,24 +1,42 @@
+-- 16 · Box office
+-- Read alongside lessons/16_box_office.rt.
+
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
 use Rattle.box_office.crate.needs as needs
 from std.Logic use inl, inr
 
--- The comparison is exactly the evidence needed for the subtraction.
+-- 1. Can book safely subtract?
+-- Only the sale branch subtracts. The comparison that got us there
+-- supplies the bound wanted ≤ left.
 pub book-overflow_sub-result {𝓁} : needs.book-overflow_sub-result-goal {𝓁}
 book-overflow_sub-result known = omega known.if-wanted-left.is
 
--- inl carries the facts from the sale branch. inr carries the refusal.
--- In each proof one of the branches contradicts the supplied condition.
+-- 2. What must happen when the order fits?
+-- elim splits the proof by the branch the code took. inl carries facts
+-- from the sale and inr carries facts from the refusal.
+-- With fits in scope, the refusal branch leads to a contradiction.
 pub book-returns-clause-sold {𝓁} : needs.book-returns-clause-sold-goal {𝓁}
 book-returns-clause-sold known fits =
-  elim known.if-wanted-left.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ]
+  elim known.if-wanted-left.branch [
+    inl way ↦ grind_qf
+  | inr way ↦ grind_qf
+  ]
 
+-- 3. What must happen when the order is too large?
+-- Now the sale branch is impossible. On refusal, way.value-is already
+-- says the returned value is the original count.
 pub book-returns-clause-refused {𝓁} : needs.book-returns-clause-refused-goal {𝓁}
 book-returns-clause-refused known too_many =
-  elim known.if-wanted-left.branch [ inl way ↦ grind_qf | inr way ↦ way.value-is ]
+  elim known.if-wanted-left.branch [
+    inl way ↦ grind_qf
+  | inr way ↦ way.value-is
+  ]
 
--- The first order fits. Its postcondition tells us why the next one fails.
+-- 4. Which guarantees does main use?
+-- omega establishes that 3 fits in 8. The sold clause gives us 5 left.
+-- Now omega can show that 6 is too many. The refused clause preserves 5.
 pub main-returns {𝓁} : needs.main-returns-goal {𝓁}
 main-returns known =
   let sold = known.book-remaining.ensures.sold omega in
