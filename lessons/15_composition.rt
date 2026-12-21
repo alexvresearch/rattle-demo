@@ -1,9 +1,13 @@
 // ./run 15
 // Result: 3
 
+// 15 · Composition
+//
+// Can the first sale tell us whether the second one is allowed?
 #![total]
 
-// sell states one rule for every allowed purchase.
+// The caller proves that the order fits. In return, sell promises that
+// the remaining seats and the sold seats add up to the starting count.
 fn sell(left: u8, wanted: u8) -> u8
     requires { wanted ≤ left }
     ensures { result + wanted ≡ left }
@@ -15,9 +19,22 @@ fn main() -> u8
     ensures { result ≡ 3 }
 {
     let remaining = sell(8, 3);
-    // The first call's ensures gives us remaining + 3 ≡ 8.
-    // That is enough to establish the next call's requires.
+
+    // We can use the first call's guarantee to justify the second call.
     sell(remaining, 2)
 }
 
-// Try changing the second order to 6. Why does only the second call fail?
+// Work it out using only the contract
+//   First order     3 ≤ 8       remaining + 3 ≡ 8    so remaining is 5
+//   Second order    2 ≤ 5       result + 2 ≡ 5       so result is 3
+//
+// This is composition. A fact one function promises becomes evidence
+// the caller can use at the next step.
+
+// Try it
+// Change the second call to sell(remaining, 6). Which check fails first?
+
+// Check your answer
+// The first order still leaves 5. The second call now needs 6 ≤ 5.
+// Look for sell-requires in the error and in proofs/15_composition.antt.
+// Even changing main's promised result cannot make that order fit.
