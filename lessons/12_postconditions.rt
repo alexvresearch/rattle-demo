@@ -1,0 +1,15 @@
+// ./run 12
+// Result: 8
+
+// #[total] asks for termination without panicking. The ! applies it
+// to every function in the file. Printing stays outside this program.
+#![total]
+
+// Read this as "main returns a byte and promises that byte is 8".
+fn main() -> u8
+    ensures { result ≡ 8 }
+{
+    8
+}
+
+// Try returning 9 without changing the promise. Which line is now false?

@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.postconditions.crate.needs use main-returns-goal
+from std.Path use refl
+
+-- The body returns 8, so the goal reduces to 8 ≡ 8.
+-- refl is the proof that a value equals itself.
+pub main-returns {𝓁} : main-returns-goal {𝓁}
+main-returns known = refl
