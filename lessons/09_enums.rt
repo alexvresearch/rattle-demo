@@ -1,0 +1,20 @@
+// ./run 09
+// Output: gate 4
+
+// Each pass has exactly one of these shapes. Only Assigned carries a gate.
+#[derive(Drop)]
+enum Pass {
+    Standing,
+    Assigned(u8),
+}
+
+#[unconfined]
+fn main() {
+    let pass = Pass::Assigned(4);
+    match pass {
+        Pass::Standing => println!("any gate"),
+        Pass::Assigned(n) => println!("gate {n}"),
+    }
+}
+
+// Try Pass::Standing. Then remove its match arm and compile again.
