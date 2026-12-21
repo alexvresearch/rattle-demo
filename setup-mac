@@ -1,0 +1,41 @@
+#!/bin/sh
+# Install xymoxy's community port in this checkout only.
+set -eu
+cd "$(dirname "$0")"
+if [ "$(uname -sm)" != "Darwin arm64" ]; then
+    echo "This setup is for an Apple silicon Mac." >&2
+    exit 1
+fi
+if [ -x .rattle/build/rattle ] && [ -f .rattle/rattle/bootstrap/macos/rattle-macos ]; then
+    echo "Rattle is already here. Try ./run 01"
+    exit 0
+fi
+if [ -e .rattle ] || [ -L .rattle ]; then
+    echo "There's already a .rattle path here. Leaving it alone." >&2
+    exit 1
+fi
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else "Use Python 3.10 or newer.")'
+
+rev=23e1d86d50aeb44bf79bbd6028bfda08609e6bea
+tag=v0.1.4-arm64-macos
+tmp=$(mktemp -d ./.rattle-setup.XXXXXXXX)
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/home/build"
+
+fetch() {
+    curl --proto '=https' --fail --location --retry 2 --show-error --silent -o "$tmp/$1" "$2"
+    printf '%s  %s\n' "$3" "$tmp/$1" | shasum -a 256 -c -
+}
+
+echo "Downloading the Apple silicon compiler and matching Rattle sources..."
+fetch compiler.tar.gz "https://github.com/xymoxy/rattle/releases/download/$tag/rattle-$tag.tar.gz" \
+    9a5509aff0d32562e3c45ddf3293a9a030670eb198faaffacbdf5c41589b61a4
+fetch sources.tar.gz "https://codeload.github.com/xymoxy/rattle/tar.gz/$rev" \
+    0fc6e997ffea7d3ec59dfaa66b536a9f3fe9345c99a9348f1db8efbfafe1f9a2
+
+tar -xzf "$tmp/compiler.tar.gz" -C "$tmp/home/build"
+tar -xzf "$tmp/sources.tar.gz" --strip-components 1 -C "$tmp/home" \
+    "rattle-$rev/rattle" "rattle-$rev/x86-model" "rattle-$rev/antt/lib" \
+    "rattle-$rev/antt/port" "rattle-$rev/antt/third_party"
+mv "$tmp/home" .rattle
+echo "Ready. Try ./run 01"
